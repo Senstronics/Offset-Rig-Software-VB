@@ -1,3 +1,11 @@
+Version v1.1.9 - 2026-12-11 09:07
+========================================
+* Preserve parsed RestrictorReq and populate RestrictorDisplay UI field for all PackOnly parts (including UB, AM, ST, Z0)
+
+Version v1.1.8 - 2026-11-12 12:01
+========================================
+* Preserve parsed BoardType and RestrictorReq in CheckDetails when PackOnly requires verification (e.g. UC parts)
+
 Version v1.1.7 - 2026-11-06 13:20
 ========================================
 * Round calculated pull-up/pull-down load resistor values in CheckLoad to nearest integer

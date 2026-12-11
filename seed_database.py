@@ -87,14 +87,14 @@ def main():
     conn.commit()
     print("Schema created successfully.")
     
-    # 2. Seed Board Types
+    # 2. Seed Board Types (INSERT OR IGNORE preserves legacy top-to-bottom first-match semantics)
     board_type_path = os.path.join(SOURCE_DIR, "Board Type.txt")
     if os.path.exists(board_type_path):
         with open(board_type_path, "r", encoding="utf-8", errors="ignore") as f:
             for line in f:
                 parts = clean_row(line)
                 if parts and len(parts) >= 3:
-                    cursor.execute("INSERT OR REPLACE INTO board_types (board_code, board_symbol, require_stc) VALUES (?, ?, ?)",
+                    cursor.execute("INSERT OR IGNORE INTO board_types (board_code, board_symbol, require_stc) VALUES (?, ?, ?)",
                                    (parts[0], parts[1], int(parts[2])))
         print("Seeded board_types.")
         
@@ -105,7 +105,7 @@ def main():
             for line in f:
                 parts = clean_row(line)
                 if parts and len(parts) >= 3:
-                    cursor.execute("INSERT OR REPLACE INTO connector_types (connector_code, connector_name, is_four_pin) VALUES (?, ?, ?)",
+                    cursor.execute("INSERT OR IGNORE INTO connector_types (connector_code, connector_name, is_four_pin) VALUES (?, ?, ?)",
                                    (parts[0], parts[1], int(parts[2])))
         print("Seeded connector_types.")
         
@@ -116,7 +116,7 @@ def main():
             for line in f:
                 parts = clean_row(line)
                 if parts and len(parts) >= 2:
-                    cursor.execute("INSERT OR REPLACE INTO wire_colours (colour_code, colour_name) VALUES (?, ?)",
+                    cursor.execute("INSERT OR IGNORE INTO wire_colours (colour_code, colour_name) VALUES (?, ?)",
                                    (parts[0], parts[1]))
         print("Seeded wire_colours.")
         
@@ -127,7 +127,7 @@ def main():
             for line in f:
                 parts = clean_row(line)
                 if parts and len(parts) >= 2:
-                    cursor.execute("INSERT OR REPLACE INTO unions (union_code, fitting_id) VALUES (?, ?)",
+                    cursor.execute("INSERT OR IGNORE INTO unions (union_code, fitting_id) VALUES (?, ?)",
                                    (parts[0], int(parts[1])))
         print("Seeded unions.")
         
@@ -142,7 +142,7 @@ def main():
                     try:
                         chan = int(parts[0])
                         usage = int(parts[1])
-                        cursor.execute("INSERT OR REPLACE INTO cable_harness (channel_number, current_usage) VALUES (?, ?)",
+                        cursor.execute("INSERT OR IGNORE INTO cable_harness (channel_number, current_usage) VALUES (?, ?)",
                                        (chan, usage))
                     except ValueError:
                         continue
@@ -159,7 +159,7 @@ def main():
                         chan = int(parts[1])
                         # If the channel wasn't created in harness (e.g. 0 or not listed in usage), create it with 0 usage
                         cursor.execute("INSERT OR IGNORE INTO cable_harness (channel_number, current_usage) VALUES (?, 0)", (chan,))
-                        cursor.execute("INSERT OR REPLACE INTO cable_mappings (cable_code, channel_number) VALUES (?, ?)",
+                        cursor.execute("INSERT OR IGNORE INTO cable_mappings (cable_code, channel_number) VALUES (?, ?)",
                                        (code, chan))
                     except ValueError:
                         continue

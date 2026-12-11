@@ -400,10 +400,10 @@ Dim IsFourPinVal As Boolean
         MainForm.InsulationDisplay.Visible = True
         MainForm.InsulationLabel.Visible = True
           
-        RestrictorReq = False
-            
-        MainForm.ConnectorTypeDisplay = "Pack"
-        BoardType = "None"
+        If Not CurrentRoute.RequireVerification Then
+            MainForm.ConnectorTypeDisplay = "Pack"
+            BoardType = "None"
+        End If
     
         If ORingRequired Then
             MainForm.ORingDisplay = "Yes"
@@ -411,17 +411,17 @@ Dim IsFourPinVal As Boolean
             MainForm.ORingDisplay = "No"
         End If
         
+        If RestrictorReq Then
+            MainForm.RestrictorDisplay = "Yes"
+        Else
+            MainForm.RestrictorDisplay = "No"
+        End If
+        
         MainForm.UnionCodeDisplay = MCSUnionType
         
         If Not LookupUnionAndSetProgram(MCSUnionType, ProgNum) Then Exit Function
         
         If PackOnly And CurrentRoute.RequireVerification Then
-          
-            If RestrictorReq Then
-                MainForm.RestrictorDisplay = "Yes"
-            Else
-                MainForm.RestrictorDisplay = "No"
-            End If
              
             If Not LookupCableAndVerify(CableType, True, ChannelNum) Then Exit Function
             

@@ -153,6 +153,13 @@ Public Sub ParseSecondBarcode(ByVal Barcode As String)
         BarcodeUnits = ""
     End If
 
+    ' Extract Zero Pressure Sign (character 11, applies to both bar and psi)
+    If Len(Barcode) >= 11 Then
+        ZeroPressureSign = Mid$(Barcode, 11, 1)
+    Else
+        ZeroPressureSign = ""
+    End If
+
     ' Extract zero and full scale pressure based on units
     If BarcodeUnits = "B" Then
         Units = "bar"
@@ -166,7 +173,6 @@ Public Sub ParseSecondBarcode(ByVal Barcode As String)
         Else
             BarcodeFSPressure = 0
         End If
-        ZeroPressureSign = ""
     Else
         Units = "psi"
         If Len(Barcode) >= 14 Then
@@ -178,11 +184,6 @@ Public Sub ParseSecondBarcode(ByVal Barcode As String)
             BarcodeFSPressure = Val(Mid$(Barcode, 16, 5))
         Else
             BarcodeFSPressure = 0
-        End If
-        If Len(Barcode) >= 11 Then
-            ZeroPressureSign = Mid$(Barcode, 11, 1)
-        Else
-            ZeroPressureSign = ""
         End If
     End If
 End Sub
